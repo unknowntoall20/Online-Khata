@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Khatai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<section id="login" hidden>
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <h1>Local Khatai</h1>
+    <p id="loginHint" class="muted">Sign in to your shop.</p>
+    <label>Email<input name="email" type="email" required autocomplete="username"></label>
+    <label id="shopRow" hidden>Shop name<input name="shop_name" placeholder="Sharma General Store"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+    <p id="loginError" class="error" role="alert"></p>
+    <button class="primary" id="loginBtn">Sign in</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <nav id="nav">
+    <div class="brand"><b>Local Khatai</b><span id="shopName" class="muted"></span></div>
+    <a href="#today" data-v="today">Today</a>
+    <a href="#new" data-v="new">New order</a>
+    <a href="#orders" data-v="orders">Orders</a>
+    <a href="#customers" data-v="customers">Customers</a>
+    <a href="#payments" data-v="payments">Payments</a>
+    <button id="logout" class="link">Sign out</button>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

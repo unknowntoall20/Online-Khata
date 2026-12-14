@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: local-khatai
+    runtime: docker
+    plan: starter          # SQLite needs a persistent disk, which free plans lack
+    disk:
+      name: khatai-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: OWNER_EMAIL
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: SHOP_NAME
+        value: My Kirana Store
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GENIFFY_API_KEY
+        sync: false
